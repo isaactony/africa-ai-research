@@ -136,7 +136,7 @@ def first_author():
     t = q("select * from marts.mart_team order by countries")
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.8), gridspec_kw={"width_ratios": [1.2, 1]})
     fig.subplots_adjust(left=0.06, right=0.97, top=0.76, bottom=0.17, wspace=0.18)
-    for c, col, lab, dy in (("first_pct", BLUE, "African first author", 5), ("last_pct", RED, "African last author", -14)):
+    for c, col, lab, dy in (("first_pct", BLUE, "African first author", 10), ("last_pct", RED, "African last author", -14)):
         a.plot(d.year, d[c], color=col, linewidth=2.6, marker="o", markersize=4, clip_on=False)
         a.text(2015, d[c].iloc[0] + dy, lab, color=col, fontsize=9.5)
         a.text(2025, d[c].iloc[-1] + (3 if col == BLUE else -6), f"{d[c].iloc[-1]:.0f}%", ha="right", color=col, fontsize=9.5)
