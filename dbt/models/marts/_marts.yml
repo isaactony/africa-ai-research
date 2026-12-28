@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: mart_share
+    data_tests:
+      - unique_combination: {arguments: {columns: [definition, year]}}
+      - expression_is_true: {name: share_in_range, arguments: {expression: "africa_pct between 0 and 100 and africa <= world and world <= world_any"}}
+      - expression_is_true: {name: fractional_below_full, arguments: {expression: "africa_fractional_pct is null or africa_fractional_pct <= africa_pct"}}
+  - name: mart_partnership
+    data_tests:
+      - expression_is_true: {name: groups_add_up, arguments: {expression: "one_country + several_african + one_and_abroad + several_and_abroad = papers"}}
+  - name: mart_leadership
+    data_tests:
+      - unique_combination: {arguments: {columns: [region, period]}}
+      - expression_is_true: {name: either_role_at_least_each, arguments: {expression: "first_or_last_pct between 0 and 100 and first_only_home_pct <= first_pct"}}

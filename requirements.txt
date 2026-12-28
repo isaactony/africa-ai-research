@@ -1,0 +1,8 @@
+dbt-core>=1.12,<1.13
+dbt-duckdb>=1.12,<1.13
+duckdb
+pandas
+numpy
+pyarrow
+matplotlib
+pillow

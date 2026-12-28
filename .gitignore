@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+data/raw/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+.DS_Store
+.playwright-mcp/
+*.duckdb
+*.duckdb.wal
+__pycache__/

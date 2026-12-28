@@ -1,0 +1,14 @@
+name: africa_ai
+version: "1.0.0"
+profile: africa_ai
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+models:
+  africa_ai:
+    staging: {+materialized: table, +schema: staging}
+    marts: {+materialized: table, +schema: marts}
+seeds:
+  africa_ai:
+    +schema: reference
